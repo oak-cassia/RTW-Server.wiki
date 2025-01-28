@@ -7,7 +7,7 @@
 
 ### AysncAwaitServer
 클라이언트의 연결을 처리하는 비동기 서버
-- 클라이언트 accept 후
+- 클라이언트 accept 후 clientsession 생성하여 Read 시작
 
 ```csharp
     public async Task Start(CancellationToken token)
