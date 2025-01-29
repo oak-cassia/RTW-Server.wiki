@@ -49,7 +49,7 @@
 - TcpClient, PipeLines등 닷넷 구현을 사용하는 코드 존재
 - 성능, 관리 목적으로 직접 소켓 관련 코드를 구현할 필요가 생긴다면 수정 및 확장에 용이해야할 필요성
 - 방법:
-  - AsyncAwaitServer에서 IServerListener 추가하여 구현체인 TcpServerListener만 TcpListener/TcpClient를 알게 함
+  - AsyncAwaitServer에서 IServerListener 추가하여 구현체인 TcpServerListener만 TcpListener/TcpClient 의존
   - 다른 클래스들은 IClient만 알면 됨
 - 단번에 해결은 되지 않음
   - 지속적으로 책임의 범위를 고려하고 의존성을 생각
