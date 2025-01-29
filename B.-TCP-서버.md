@@ -29,6 +29,13 @@
          // ...
 ```
 
+### IClient
+- TcpClient을 Socket으로 변경할 것을 염두한 클래스
+- TcpClient로 간편하게 구현 후 필요한 경우 Socket으로 전환
+
+### IClientSession
+- IClient의 연결과 패킷 송/수신에 대한 책임
+
 ## 주요 기능
 
 ## 문제 해결
