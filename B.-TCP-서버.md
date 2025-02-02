@@ -58,7 +58,18 @@
   - 인터페이스를 추가(분리)했을 때 실제 효과 평가
     - 예상한 효과를 내는지, 의존하는 클래스/인터페이스의 수가 오히려 늘어날 수 있음
     - 이런게 불필요한 추상화구나 깨달음
-  - 예: ClientFactory로 TcpClient를 사용하는 IClient 구현체를 생성
-    - TcpListener를 알고 있는 상황에서 TcpClient를 감출 필요 없음
-    - IClient는 단순 래퍼 역할을 하여 생성 로직이 복잡하거나 수정될 여지가 없음
-    - Listener의 역할을 하는 인터페이스를 만들어 의존하면 해당 구현체 이외에는 TcpListener/TcpClient에 의존할 필요가 없어짐
+
+- 잘못된 추상화(또는 클래스 설계) 예: IClientFactory 구현체에서 TcpClient를 의존하게 하고 ServerListner는 IClientFactory에 의존
+```csharp
+    public async Task<IClient> AcceptClientAsync(CancellationToken token)
+    {
+        // token 취소 시 TaskCanceledException 발생
+        TcpClient tcpClient = await _listener.AcceptTcpClientAsync(token);
+        tcpClient.Client.SetSocketOption(SOCKET_OPTION_LEVEL, SOCKET_OPTION_NAME, true);
+
+        return _clientFactory.CreateClient(tcpClient);
+    }
+```
+  - ServerListener는 TcpListener를 알고 있는 상황에서 TcpClient를 감출 필요 없음 (심지어 의존하고 있음)
+  - IClient는 단순 래퍼 역할을 하여 생성 로직이 복잡하거나 수정될 여지가 없음
+  - Listener의 역할을 하는 인터페이스를 만들어 의존하면 해당 구현체 이외에는 TcpListener/TcpClient에 의존할 필요가 없어짐
