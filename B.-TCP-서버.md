@@ -62,24 +62,20 @@
 > - 추후 코드 수정 작업이 복잡해지는가? X (영향 없음)
 > - Socket으로 바꾼다면 factory만 수정할 수 있는가? X (Listener도 수정해야 함)
 > - 위 이유로 factory 추상화가 불필요하다고 판단되어 factory 삭제함
-
-
-- 잘못된 추상화:
-```csharp
-    public async Task<IClient> AcceptClientAsync(CancellationToken token)
-    {
-        // token 취소 시 TaskCanceledException 발생
-        TcpClient tcpClient = await _listener.AcceptTcpClientAsync(token);
-        tcpClient.Client.SetSocketOption(SOCKET_OPTION_LEVEL, SOCKET_OPTION_NAME, true);
-
-        return _clientFactory.CreateClient(tcpClient);
-    }
-```
+> - ![image](https://github.com/user-attachments/assets/fdb8a406-7929-44a7-86e1-ce4e1599ff39)
 
 #### 성장 포인트: 클래스를 설계하는 방법
-- 단번에 해결은 되지 않고 평가와 수정의 반복
-  - 목적과 의도에 부합하는지 평가
-    - 본래 설정한 목적과 의도에 맞는 책임을 가져야 함
-    - 의존성은 어디까지 가질 것인지
-  - 인터페이스를 추가(분리)했을 때 실제 효과 평가
-    - 예상한 효과를 내는지, 의미가 없는 추상화인지
+1. 목적과 의도
+  - 이 인터페이스를 추가(또는 분리)함으로 무엇을 얻고 싶은가?
+  - 나중에 실제 바뀌는 부분은 어디인가?
+2. 의존성 범위
+  - 범위를 너무 크게 잡으면 불필요한 추상화가 생김
+  - 작게 잡으면 확장성이 떨어짐
+  - 의존성을 무조건 없애기 보다는 어떤 것에 의존할지 생각
+3. 목적 의도에 맞는지 평가
+  - 코드 가독성이 올랐나?
+  - 수정에 용이한가?
+  - 의존성이 없어서 불편한 점이 있는가?
+4. 반복
+  - 단 번에 완벽한 설계는 어려운 것 같다...
+  - 점진적으로 발전시키자
