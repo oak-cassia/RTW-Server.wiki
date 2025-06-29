@@ -1,9 +1,9 @@
 ## 소개
 
 ## 클래스 다이어그램
-- 노란색: injection
+- 초록색: inheritance
 - 파란색: dependency
-![sot](https://github.com/user-attachments/assets/42e86f4a-3dab-4163-aab1-e454b9b9e8ec)
+![Type Dependencies Diagram for GamePacketFactory and other elements](https://github.com/user-attachments/assets/9c010a40-339b-4ad0-8e1d-453437c08798)
 
 
 ### AysncAwaitServer
