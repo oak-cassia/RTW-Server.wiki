@@ -61,6 +61,7 @@
 > - IClient 객체 생성 과정이 복잡한가? X (단순 래퍼)
 > - 추후 코드 수정 작업이 복잡해지는가? X (영향 없음)
 > - TcpClient를 Socket으로 바꾼다면 factory만 수정할 수 있는가? X (Listener도 수정해야 함)
+> - 그럼 ServerListener구현체가 TcpClient를 모르게 하면 되지 않나? TcpListener를 사용하고 있기 때문에 불가능, 하더라도 너무 과한 추상화가 됨
 > - 위 이유로 factory 추상화가 불필요하다고 판단되어 factory 삭제함
 > - ![image](https://github.com/user-attachments/assets/fdb8a406-7929-44a7-86e1-ce4e1599ff39)
 
