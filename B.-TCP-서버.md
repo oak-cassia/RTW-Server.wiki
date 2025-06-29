@@ -48,11 +48,11 @@
 ### 수정 확장에 용이한 구조를 어떻게 설계해야 할까?
 - AsyncAwaitServer(이하 서버)에 로직이 모두 몰려있어 수정시 전체 코드를 검토하는 비용 발생
 - TcpClient, PipeLines등 닷넷 구현을 사용하는 코드 존재
-  - 성능, 관리 목적으로 직접 커스텀 소켓을 사용할 수 있음 -> 수정 및 확장에 좋은 코드 작성의 필요성 대두
+  - 성능, 관리 목적으로 직접 커스텀 소켓을 사용할 수 있음 -> 수정에 견고한 코드 작성의 필요성
 
 #### 1. IServerListener 도입
   - IServerListener가 서버가 클라이언트를 어떻게 받아들이는지에 대한 책임을 담당
-  - 서버는 IServerListener에만 의존하므로, 구체 기술(TcpListener/TcpClient, 소켓, PipeLines 등) 변경 시 서버 쪽 코드를 수정할 필요 없음
+  - 서버는 IServerListener에만 의존하므로, 구현체(TcpListener/TcpClient, 소켓, PipeLines 등) 변경 시 서버 쪽 코드를 수정할 필요 없음
     - 구현체인 TcpServerListener만 TcpListener/TcpClient 의존
   - 서버를 포함한 다른 클래스는 IClient만 의존
     - 세부 구현 감춤 (TcpClient를 사용했는지 Socket을 사용했는지)
