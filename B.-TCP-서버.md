@@ -10,6 +10,22 @@
 - 역할: TCP 서버의 메인 엔트리 포인트
 - 기능: 클라이언트 연결 수락, 서버 생명주기 관리
 - 특징: 비동기 방식으로 다중 클라이언트 처리
+```csharp
+    public async Task Start(CancellationToken token)
+    {
+        _serverListener.Start(BACKLOG);
+
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                IClient client = await _serverListener.AcceptClientAsync(token);
+
+                _ = HandleClient(client, token);
+            }
+
+         // ...
+```
 
 #### TcpServerListener
 - 역할: TCP 연결 리스너 구현체
@@ -58,42 +74,7 @@
 - IPacketSerializer: 직렬화 로직 정의
 - IClientSession: 클라이언트 세션 인터페이스
 - IClientSessionManager: 세션 관리자 인터페이스
-
-### AysncAwaitServer
-클라이언트의 연결을 처리하는 비동기 서버
-- 클라이언트 accept 후 clientsession 생성하여 Read 시작
-
-```csharp
-    public async Task Start(CancellationToken token)
-    {
-        _serverListener.Start(BACKLOG);
-        _logger.LogInformation("Server started...");
-
-        try
-        {
-            while (!token.IsCancellationRequested)
-            {
-                IClient client = await _serverListener.AcceptClientAsync(token);
-
-                Interlocked.Increment(ref _acceptCount);
-
-                _ = HandleClient(client, token);
-            }
-
-         // ...
-```
-
-### IClient
-- 물리적/저수준
-  - 바이트 단위 송/수신
-  - Stream, Socket 랩핑
-### IClientSession
-- 논리적/고수준
-  - 패킷 단위 송/수신
-  - 연결이 끊길 때 까지 수신을 어떻게 할 것인가
-  - 송신은 어떻게?
-    - 모아서 한번에?
-    - 호출시 즉시?
+- IClient: 바이트 단위 송/수신
 
 ## 주요 기능
 
