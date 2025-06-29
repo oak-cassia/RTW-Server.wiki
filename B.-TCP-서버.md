@@ -7,47 +7,50 @@
 
 ### 🏗️ 서버 아키텍처 계층
 #### AsyncAwaitServer
-역할: TCP 서버의 메인 엔트리 포인트
-기능: 클라이언트 연결 수락, 서버 생명주기 관리
-특징: 비동기 방식으로 다중 클라이언트 처리
+- 역할: TCP 서버의 메인 엔트리 포인트
+- 기능: 클라이언트 연결 수락, 서버 생명주기 관리
+- 특징: 비동기 방식으로 다중 클라이언트 처리
 
 #### TcpServerListener
-역할: TCP 연결 리스너 구현체
-기능: 지정된 IP/포트에서 클라이언트 연결 대기
-인터페이스: IServerListener 구현
+- 역할: TCP 연결 리스너 구현체
+- 기능: 지정된 IP/포트에서 클라이언트 연결 대기
+- 인터페이스: IServerListener 구현
 
 ### 🔗 클라이언트 세션 관리
 #### ClientSessionManager
-역할: 모든 클라이언트 세션의 중앙 관리자
-기능: 세션 생성/삭제, 세션 라이프사이클 관리
-특징: ConcurrentDictionary를 사용한 스레드 안전한 세션 관리
+- 역할: 모든 클라이언트 세션의 중앙 관리자
+- 기능: 세션 생성/삭제, 세션 라이프사이클 관리
+- 특징: ConcurrentDictionary를 사용한 스레드 안전한 세션 관리
 
 #### ClientSession
-역할: 개별 클라이언트와의 연결 세션
-기능: 패킷 송수신, 인증 상태 관리, 연결 상태 추적
-특징:
-파이프라인 기반 비동기 I/O
-송신 큐를 통한 효율적인 패킷 전송
-세션별 독립적인 취소 토큰
-
+- 역할: 개별 클라이언트와의 연결 세션
+- 기능: 패킷 송수신, 인증 상태 관리, 연결 상태 추적
+- 특징:
+  - 파이프라인 기반 비동기 I/O
+  - 송신 큐를 통한 효율적인 패킷 전송
+  - 세션별 독립적인 취소 토큰
 
 ###📦 패킷 처리 시스템
 #### GamePacketFactory
-역할: 패킷 생성 팩토리
-기능: 패킷 ID에 따른 적절한 패킷 객체 생성
-지원 패킷: EchoMessage, CAuthToken, SAuthResult 등
+- 역할: 패킷 생성 팩토리
+- 기능: 패킷 ID에 따른 적절한 패킷 객체 생성
+- 지원 패킷: EchoMessage, CAuthToken, SAuthResult 등
+
 #### GamePacketHandler
-역할: 게임 로직 패킷 처리기
-기능: 패킷 타입별 비즈니스 로직 실행
-특징: 인증, 에코 메시지 등 게임 관련 패킷 처리
+- 역할: 게임 로직 패킷 처리기
+- 기능: 패킷 타입별 비즈니스 로직 실행
+- 특징: 인증, 에코 메시지 등 게임 관련 패킷 처리
+
 #### PacketSerializer
-역할: 패킷 직렬화/역직렬화 담당
-기능: 바이너리 데이터 ↔ 패킷 객체 변환
-프로토콜: Protocol Buffers 기반 8바이트 헤더 구조
+- 역할: 패킷 직렬화/역직렬화 담당
+- 기능: 바이너리 데이터 ↔ 패킷 객체 변환
+- 프로토콜: Protocol Buffers 기반 8바이트 헤더 구조
+
 #### ProtoPacket
-역할: Protocol Buffers 기반 패킷 구현체
-기능: Google Protocol Buffers 메시지 래핑
-특징: IMessage 페이로드를 캡슐화
+- 역할: Protocol Buffers 기반 패킷 구현체
+- 기능: Google Protocol Buffers 메시지 래핑
+- 특징: IMessage 페이로드를 캡슐화
+
 ### 🔧 인터페이스 계층
 주요 인터페이스들:
 - IPacketHandler: 패킷 처리 로직 정의
